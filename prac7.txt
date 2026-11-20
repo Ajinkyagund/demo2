@@ -1,0 +1,150 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct File
+{
+    string name;
+    string data;
+    bool used;
+};
+
+int main()
+{
+    File files[10];
+    int choice;
+    string name, data;
+
+    for(int i = 0; i < 10; i++)
+        files[i].used = false;
+
+    do
+    {
+        cout << "\n1. Create File";
+        cout << "\n2. Delete File";
+        cout << "\n3. Write File";
+        cout << "\n4. Read File";
+        cout << "\n5. List Files";
+        cout << "\n6. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+            {
+                cout << "Enter file name: ";
+                cin >> name;
+
+                int i;
+                for(i = 0; i < 10; i++)
+                    if(files[i].used && files[i].name == name)
+                        break;
+
+                if(i < 10)
+                {
+                    cout << "File already exists!";
+                    break;
+                }
+
+                for(i = 0; i < 10; i++)
+                    if(!files[i].used)
+                        break;
+
+                if(i == 10)
+                    cout << "File system full!";
+                else
+                {
+                    files[i].name = name;
+                    files[i].data = "";
+                    files[i].used = true;
+                    cout << "File created successfully!";
+                }
+                break;
+            }
+
+            case 2:
+            {
+                cout << "Enter file name: ";
+                cin >> name;
+
+                int i;
+                for(i = 0; i < 10; i++)
+                    if(files[i].used && files[i].name == name)
+                        break;
+
+                if(i == 10)
+                    cout << "File not found!";
+                else
+                {
+                    files[i].used = false;
+                    cout << "File deleted successfully!";
+                }
+                break;
+            }
+
+            case 3:
+            {
+                cout << "Enter file name: ";
+                cin >> name;
+
+                int i;
+                for(i = 0; i < 10; i++)
+                    if(files[i].used && files[i].name == name)
+                        break;
+
+                if(i == 10)
+                    cout << "File not found!";
+                else
+                {
+                    cout << "Enter data: ";
+                    cin.ignore();
+                    getline(cin, data);
+
+                    files[i].data = data;
+                    cout << "File written successfully!";
+                }
+                break;
+            }
+
+            case 4:
+            {
+                cout << "Enter file name: ";
+                cin >> name;
+
+                int i;
+                for(i = 0; i < 10; i++)
+                    if(files[i].used && files[i].name == name)
+                        break;
+
+                if(i == 10)
+                    cout << "File not found!";
+                else
+                    cout << "File content: " << files[i].data;
+
+                break;
+            }
+
+            case 5:
+                cout << "\nFiles in system:\n";
+
+                for(int i = 0; i < 10; i++)
+                    if(files[i].used)
+                        cout << files[i].name << endl;
+
+                break;
+
+            case 6:
+                cout << "Exiting...";
+                break;
+
+            default:
+                cout << "Invalid choice!";
+        }
+
+    } while(choice != 6);
+
+    return 0;
+}

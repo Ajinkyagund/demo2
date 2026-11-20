@@ -1,0 +1,42 @@
+#include <iostream>
+#include <unistd.h>
+#include <sys/wait.h>
+using namespace std;
+
+int main()
+{
+    int fd[2];
+    char msg[] = "Hello from Parent";
+
+    pipe(fd);
+
+    int pid = fork();
+
+    if (pid == 0)
+    {
+        // Child Process
+        close(fd[1]);
+
+        char buffer[100];
+        read(fd[0], buffer, sizeof(buffer));
+
+        cout << "Child received: " << buffer << endl;
+
+        close(fd[0]);
+    }
+    else
+    {
+        // Parent Process
+        close(fd[0]);
+
+        write(fd[1], msg, sizeof(msg));
+
+        close(fd[1]);
+
+        wait(NULL);
+
+        cout << "Parent process terminated." << endl;
+    }
+
+    return 0;
+}
