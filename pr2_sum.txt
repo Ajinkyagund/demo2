@@ -1,0 +1,49 @@
+
+#include <iostream>
+#include <unistd.h>
+#include <sys/wait.h>
+using namespace std;
+int main()
+{
+    int fd[2];
+    int num1, num2;
+    int numbers[2];
+    cout <<"Enter first number: ";
+    cin >> num1;
+    cout << "Enter second number:";
+    cin >> num2;
+    numbers[0] =num1;
+    numbers[1]= num2;
+    if (pipe(fd) == -1)
+    {
+        cout << "Pipe creation failed";
+        return 1;
+    }
+    int pid=fork();
+    if (pid<0)
+    {
+        cout <<"Fork failed";
+        return 1;
+    }
+    if (pid == 0)
+    {
+        close(fd[1]);
+        int received[2];
+        read(fd[0], received, sizeof(received));
+        int sum = received[0] + received[1];
+        cout <<"Child Process"<<endl;
+        cout <<"First Number: "<<received[0]<<endl;
+        cout <<"Second Number: "<<received[1]<<endl;
+        cout <<"Sum = "<<sum <<endl;
+        close(fd[0]);
+    }
+    else
+    {
+        close(fd[0]);
+        write(fd[1], numbers,sizeof(numbers));
+        close(fd[1]);
+        wait(NULL);
+        cout <<"Parent process terminated." <<endl;
+    }
+    return 0;
+}
